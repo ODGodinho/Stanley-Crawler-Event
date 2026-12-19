@@ -27,7 +27,7 @@ export interface ContainerInterface {
     [ContainerName.Container]: Container;
     [ContainerName.Config]: MyConfig;
     [ContainerName.ConsoleLogger]: LoggerInterface;
-    [ContainerName.JSONLogger]: JSONLoggerPlugin;
+    [ContainerName.JSONLoggerPlugin]: JSONLoggerPlugin;
     [ContainerName.EventServiceProvider]: EventServiceProvider<EventTypes>;
 
     // Application

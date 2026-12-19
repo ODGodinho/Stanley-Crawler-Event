@@ -1,4 +1,4 @@
-import { defineConfig } from "vitest/config";
+import { coverageConfigDefaults, defineConfig } from "vitest/config";
 
 const coverage100 = 100;
 
@@ -14,6 +14,9 @@ const defaultMaxBrowsers = 1;
 const maxBrowsers = Number(process.env.TEST_MAX_BROWSERS) || defaultMaxBrowsers;
 
 const vite = defineConfig({
+    resolve: {
+        tsconfigPaths: true,
+    },
     test: {
         globals: true,
         coverage: {
@@ -29,6 +32,7 @@ const vite = defineConfig({
                 "100": true,
             },
             exclude: [
+                ...coverageConfigDefaults.exclude,
                 "src/index.ts",
                 "src/index.js",
                 "src/Pages/**/*.ts",

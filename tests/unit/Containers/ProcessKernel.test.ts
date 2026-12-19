@@ -14,12 +14,14 @@ import { container } from "../../setup/container.js";
 
 describe("Test process kernel", async () => {
     let capturedUncaughtException: ((...parameters: unknown[]) => void) | undefined;
+    let capturedUnhandledRejection: ((...parameters: unknown[]) => void) | undefined;
     let capturedMessageListener: ((...parameters: unknown[]) => void) | undefined;
     const messageToEnd = "Waiting for the crawler to kill the process";
 
     beforeEach(() => {
         vi.restoreAllMocks();
         capturedUncaughtException = undefined;
+        capturedUnhandledRejection = undefined;
         capturedMessageListener = undefined;
     });
 
@@ -30,10 +32,24 @@ describe("Test process kernel", async () => {
     function captureProcessHandlers(): void {
         vi.spyOn(process, "on").mockImplementation(
             (event: string | symbol, listener: (...parameters: unknown[]) => void) => {
-                if (event === "uncaughtException") {
-                    capturedUncaughtException = listener;
-                } else if (event === "message") {
-                    capturedMessageListener = listener;
+                switch (event) {
+                    case "uncaughtException": {
+                        capturedUncaughtException = listener;
+
+                        break;
+                    }
+
+                    case "unhandledRejection": {
+                        capturedUnhandledRejection = listener;
+
+                        break;
+                    }
+
+                    case "message": {
+                        capturedMessageListener = listener;
+
+                        break;
+                    }
                 }
 
                 return process;
@@ -49,6 +65,7 @@ describe("Test process kernel", async () => {
         await processKernel.register();
 
         expect(capturedUncaughtException).toBeDefined();
+        expect(capturedUnhandledRejection).toBeDefined();
         expect(capturedMessageListener).toBeDefined();
     });
 

@@ -1,4 +1,3 @@
 bun run tsc:check
-bun run tsc:build
 bun x lint-staged
 bun run test:ci

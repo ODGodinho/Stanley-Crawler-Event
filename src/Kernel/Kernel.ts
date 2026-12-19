@@ -94,7 +94,7 @@ export class Kernel {
     }
 
     private async bootLogs(): Promise<void> {
-        const jsonLogger = this.container.get(ContainerName.JSONLogger);
+        const jsonLogger = this.container.get(ContainerName.JSONLoggerPlugin);
 
         this.logger.pushProcessor(jsonLogger);
         jsonLogger.setIdentifier(randomUUID());

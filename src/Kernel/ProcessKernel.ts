@@ -19,6 +19,7 @@ export class ProcessKernel {
      */
     public async register(): Promise<void> {
         process.on("uncaughtException", this.uncaughtException.bind(this));
+        process.on("unhandledRejection", this.uncaughtException.bind(this));
         process.on("message", this.messageShutdownListen.bind(this));
     }
 

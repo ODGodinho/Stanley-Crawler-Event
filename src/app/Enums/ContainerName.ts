@@ -9,7 +9,7 @@ export enum ContainerName {
     "Container" = "container",
     "Config" = "config",
     "ConsoleLogger" = "console.logger",
-    "JSONLogger" = "json.logger",
+    "JSONLoggerPlugin" = "jsonlogger.plugin",
 
     // Pages
     "SearchPage" = "search.page",

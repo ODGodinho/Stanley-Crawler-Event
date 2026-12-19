@@ -80,7 +80,7 @@ export class Container extends ContainerBase<ContainerInterface> {
         const appName = await this.get(ContainerName.Config).get(ConfigName.APP_NAME);
 
         this.bind(
-            ContainerName.JSONLogger,
+            ContainerName.JSONLoggerPlugin,
         ).toDynamicValue(() => new JSONLoggerPlugin(appName ?? "unknown")).inSingletonScope();
     }
 
